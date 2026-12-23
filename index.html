@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff6f8" />
+  <title>إلى إسراء</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #fff6f8;
+      --bg-2: #fde8ef;
+      --ink: #3c222a;
+      --muted: #8a5a68;
+      --env-body: #f4b6c6;
+      --env-dark: #e393a8;
+      --env-flap: #f9cbd7;
+      --paper: #fffdfb;
+      --accent: #c94b71;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      font-family: "Cairo", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18% 15%, #ffe9f0 0%, transparent 45%),
+        radial-gradient(circle at 82% 85%, #fce1e9 0%, transparent 50%),
+        linear-gradient(160deg, var(--bg-1), var(--bg-2));
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .hint {
+      font-size: 0.95rem;
+      color: var(--muted);
+      text-align: center;
+      transition: opacity 0.35s ease;
+    }
+
+    .stage {
+      position: relative;
+      width: min(360px, 92vw);
+      height: 250px;
+      cursor: pointer;
+      perspective: 1100px;
+      transition: height 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .stage.open {
+      height: 560px;
+      cursor: default;
+    }
+
+    .envelope {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 230px;
+      border-radius: 16px;
+      background: var(--env-body);
+      box-shadow: 0 22px 48px rgba(155, 56, 88, 0.18);
+      z-index: 2;
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 132px;
+      background: var(--env-flap);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s linear 0.32s;
+      z-index: 5;
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+    }
+
+    .stage.open .flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .pocket {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .pocket::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--env-dark) 50%, transparent 50%);
+      clip-path: polygon(0 0, 0 100%, 50% 54%);
+    }
+
+    .pocket::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--env-body);
+      clip-path: polygon(0 100%, 100% 100%, 50% 48%);
+      box-shadow: inset 0 10px 18px rgba(130, 35, 65, 0.08);
+    }
+
+    .seal {
+      position: absolute;
+      top: 96px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      background: var(--paper);
+      color: var(--accent);
+      border: 2px solid #f2bfd0;
+      border-radius: 999px;
+      padding: 8px 22px;
+      font-family: "Amiri", serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(160, 50, 85, 0.16);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .stage.open .seal {
+      opacity: 0;
+      transform: translate(-50%, -18px) scale(0.85);
+      pointer-events: none;
+    }
+
+    .letter {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-height: 205px;
+      background: var(--paper);
+      border-radius: 14px;
+      padding: 26px 22px;
+      box-shadow: 0 10px 30px rgba(60, 34, 42, 0.12);
+      z-index: 3;
+      overflow-y: auto;
+      transition:
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.25s,
+        max-height 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.25s,
+        width 0.5s ease 0.25s;
+    }
+
+    .stage.open .letter {
+      transform: translate(-50%, -225px);
+      width: min(490px, 95vw);
+      max-height: 510px;
+      z-index: 7;
+    }
+
+    .to {
+      font-family: "Amiri", serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .message {
+      font-family: "Amiri", serif;
+      font-size: 1.25rem;
+      line-height: 2;
+      color: var(--ink);
+      white-space: pre-line;
+    }
+
+    .actions {
+      display: none;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .stage.open + .actions { display: flex; }
+
+    button.btn {
+      font-family: "Cairo", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(201, 75, 113, 0.25);
+    }
+
+    button.btn.secondary {
+      background: #fff;
+      color: var(--accent);
+      border: 1px solid #f0c2d1;
+      box-shadow: none;
+    }
+
+    button:focus-visible, .stage:focus-visible {
+      outline: 3px solid #80314b;
+      outline-offset: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="hint" id="hint">اضغط على الظرف عشان تفتحه 💌</p>
+
+    <div class="stage" id="stage" role="button" tabindex="0" aria-label="افتح ظرف إسراء" aria-expanded="false">
+      <div class="flap" aria-hidden="true"></div>
+      <div class="seal" aria-hidden="true">إسراء 🌷</div>
+
+      <article class="letter" id="letter" aria-label="رسالة إلى إسراء">
+        <div class="to">إلى إسراء،</div>
+        <p class="message" id="msg">اول حاجه كل سنه وانتي طيبه وكل سنه وانتي موجوده ف حياتي يمكن بقالنا سنتين بنتكلم بس كنتي اقرب ليا ف السنه دي و بقيتي جزء اساسي من يومي بقيتي يعني زي مبيقولوا ونس كدا وانتي حد جميل من النحيتين من جوا ومن برا مبعاكسش ها 😂 بس والله بجد بقيت بحب الكلام معاكي كتير سواء مبسوط او زعلان باجي عليكي اول حد يجي ف دماغي يارب كداا تحققي اللي بتتمنيه ياررب واشوفك احسن الناس وكل دا ونا معاكي بردو ويعني كمان شكرًا إنك موجودة
+أتمنى السنة الجديدة تجيبلك راحة بال وضحكة من قلبك وكل حاجة نفسك فيها وأتمنى أفضل جنبك فيها وفي اللي بعدها💗💗💗💗🌷</p>
+      </article>
+
+      <div class="envelope" aria-hidden="true">
+        <div class="pocket"></div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn secondary" id="closeBtn" type="button">اقفل الظرف</button>
+      <button class="btn" id="copyBtn" type="button">انسخ الرسالة</button>
+    </div>
+  </main>
+
+  <script>
+    const stage = document.getElementById("stage");
+    const hint = document.getElementById("hint");
+    const closeBtn = document.getElementById("closeBtn");
+    const copyBtn = document.getElementById("copyBtn");
+    const msg = document.getElementById("msg");
+    const initialCopyText = copyBtn.textContent;
+    let copyTimeout;
+
+    function openEnvelope() {
+      if (stage.classList.contains("open")) return;
+      stage.classList.add("open");
+      stage.setAttribute("aria-expanded", "true");
+      hint.style.opacity = "0";
+    }
+
+    stage.addEventListener("click", openEnvelope);
+    stage.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openEnvelope();
+      }
+    });
+
+    closeBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      stage.classList.remove("open");
+      stage.setAttribute("aria-expanded", "false");
+      hint.style.opacity = "1";
+    });
+
+    copyBtn.addEventListener("click", async (event) => {
+      event.stopPropagation();
+      try {
+        await navigator.clipboard.writeText(msg.innerText.trim());
+        copyBtn.textContent = "تم النسخ ✓";
+      } catch {
+        copyBtn.textContent = "تعذر النسخ";
+      }
+      clearTimeout(copyTimeout);
+      copyTimeout = setTimeout(() => { copyBtn.textContent = initialCopyText; }, 1800);
+    });
+  </script>
+</body>
+</html>
